@@ -5,8 +5,17 @@ import { defineConfig } from "vite";
 export default defineConfig({
 	plugins: [react()],
 	build: {
-		rollupOptions: {
-			external: ["react", "react-dom/client", "react-router"]
+		minify: true,
+		rolldownOptions: {
+			external: ["react", "react-dom", "react-dom/client", "react/jsx-runtime"],
+			output: {
+				minify: {
+					compress: {
+						dropConsole: true,
+						dropDebugger: true
+					}
+				}
+			}
 		}
 	},
 	server: {
